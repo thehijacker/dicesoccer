@@ -1369,8 +1369,17 @@ io.on('connection', (socket) => {
         
         const playerId = lobbySockets.get(socket.id);
         if (playerId) {
-            handlePlayerDisconnect(playerId);
             lobbySockets.delete(socket.id);
+            
+            // The player may already be back on a newer connection (mobile network switch, screen lock).
+            // A late disconnect of the old connection must not mark them as gone.
+            const player = players.get(playerId);
+            if (player && player.socketId !== socket.id) {
+                console.log(`↪️ Ignoring old connection of ${player.playerName}, player is on a newer one`);
+                return;
+            }
+            
+            handlePlayerDisconnect(playerId);
         }
     });
 });
