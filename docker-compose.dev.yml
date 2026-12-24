@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   dicesoccer:
-    image: ghcr.io/thehijacker/dicesoccer:dev
+    image: ghcr.io/thehijacker/dicesoccer:main
     container_name: dicesoccer
     volumes:
       - /mnt/usb_1/Docker/Dicesoccer/config.json:/var/www/html/config.json
@@ -13,7 +13,7 @@ services:
       - dicesoccer-network
 
   dicesoccer-ws:
-    image: ghcr.io/thehijacker/dicesoccer-websocket:dev
+    image: ghcr.io/thehijacker/dicesoccer-websocket:main
     container_name: dicesoccer-ws
     environment:
       # Server Configuration

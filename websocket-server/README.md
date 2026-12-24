@@ -66,7 +66,7 @@ Pull from GitHub Container Registry:
 docker pull ghcr.io/thehijacker/dicesoccer-websocket:latest
 
 # Development version (dev branch)
-docker pull ghcr.io/thehijacker/dicesoccer-websocket:dev
+docker pull ghcr.io/thehijacker/dicesoccer-websocket:main
 
 # Run the container
 docker run -d -p 7860:7860 \

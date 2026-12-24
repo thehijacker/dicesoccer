@@ -1,14 +1,12 @@
 name: Build and Publish Docker Image
 
-# This workflow runs on three triggers:
+# This workflow runs on two triggers:
 # 1. When making new push to the 'main' branch (tags: latest, main)
-# 2. When making new push to the 'dev' branch (tag: dev)
-# 3. When creating a new release (tags: version numbers)
+# 2. When creating a new release (tags: version numbers)
 on:
   push:
     branches: 
       - "main"
-      - "dev"
   release:
     types: [ published ]
 
