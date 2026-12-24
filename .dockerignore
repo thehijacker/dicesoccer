@@ -1,0 +1,2 @@
+# Keep the git history (and the login the build leaves in .git/config) out of the image
+.git
